@@ -1,0 +1,42 @@
+{
+  "chartPresets": {
+    "template": "us_generic_v1",
+    "segments": [
+      "assets",
+      "liabilities",
+      "equity",
+      "revenue",
+      "expenses"
+    ]
+  },
+  "entityDefaults": {
+    "defaultCurrency": "USD",
+    "fiscalYearStartMonth": 1,
+    "allowedEntityTypes": [
+      "sole_proprietor",
+      "llc",
+      "corporation",
+      "partnership"
+    ]
+  },
+  "bookkeepingBasisOptions": [
+    "cash",
+    "accrual"
+  ],
+  "reportingFoundation": {
+    "periodClose": true,
+    "coreReports": [
+      "profit_and_loss",
+      "balance_sheet",
+      "cash_flow"
+    ]
+  },
+  "vendorTaxIdHooks": {
+    "w9Collection": "placeholder",
+    "tinValidation": "placeholder"
+  },
+  "bankIntegrationDependencyHooks": {
+    "providerAdapters": [],
+    "transactionIngestion": "placeholder"
+  }
+}

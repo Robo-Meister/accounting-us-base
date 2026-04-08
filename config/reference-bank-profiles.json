@@ -1,0 +1,81 @@
+{
+  "architecture": {
+    "integrationModel": "aggregator_first",
+    "normalizedFeedPath": "institution -> aggregator connector -> normalized transaction feed -> reconciliation engine",
+    "designGuardrails": [
+      "Do not ship direct institution adapters by default.",
+      "Keep institution profiles as mapping + assumptions only.",
+      "Route institution-specific logic through normalized enrichment hooks when needed."
+    ]
+  },
+  "referenceProfiles": [
+    {
+      "institutionId": "chase_us_demo",
+      "institutionName": "Chase",
+      "supportStatus": "reference_demo_profile",
+      "supportedProducts": [
+        "checking",
+        "savings",
+        "credit_card"
+      ],
+      "sampleSyncAssumptions": {
+        "source": "aggregator_normalized_feed",
+        "expectedSyncCadence": "daily_or_better",
+        "transactionIdentity": "normalized_transaction_id",
+        "pendingBehavior": "pending_then_posted_transition_expected"
+      },
+      "reconciliationExamples": [
+        "Card settlement lag can create 1-2 day amount/date variance before auto-match.",
+        "Merchant descriptors may require normalized payee mapping before posting rules apply."
+      ],
+      "institutionSpecificTodo": [
+        "Evaluate custom enrichment for recurring descriptor variants if false positives exceed threshold."
+      ]
+    },
+    {
+      "institutionId": "bank_of_america_us_demo",
+      "institutionName": "Bank of America",
+      "supportStatus": "reference_demo_profile",
+      "supportedProducts": [
+        "checking",
+        "savings",
+        "credit_card"
+      ],
+      "sampleSyncAssumptions": {
+        "source": "aggregator_normalized_feed",
+        "expectedSyncCadence": "daily_or_better",
+        "transactionIdentity": "normalized_transaction_id",
+        "pendingBehavior": "authorization_to_settlement_lifecycle_expected"
+      },
+      "reconciliationExamples": [
+        "Authorization holds may reverse and repost with final settlement descriptors.",
+        "Same-day ACH batches can appear grouped and require statement-line decomposition rules."
+      ],
+      "institutionSpecificTodo": [
+        "Add optional enrichment profile for ACH description parsing if reconciliation exceptions cluster."
+      ]
+    },
+    {
+      "institutionId": "mercury_us_reference",
+      "institutionName": "Mercury",
+      "supportStatus": "reference_profile",
+      "supportedProducts": [
+        "checking",
+        "savings"
+      ],
+      "sampleSyncAssumptions": {
+        "source": "aggregator_normalized_feed",
+        "expectedSyncCadence": "daily_or_better",
+        "transactionIdentity": "normalized_transaction_id",
+        "pendingBehavior": "pending_then_posted_transition_expected"
+      },
+      "reconciliationExamples": [
+        "Outbound ACH vendor payments can arrive in settlement batches and require memo/trace-id enrichment before final posting rules.",
+        "Treasury transfer activity between Mercury subaccounts should map to internal transfer classes to avoid false expense classification."
+      ],
+      "institutionSpecificTodo": [
+        "Capture recurring Mercury descriptor patterns for card spend and wire fees to reduce manual exception triage during monthly close."
+      ]
+    }
+  ]
+}

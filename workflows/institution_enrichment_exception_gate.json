@@ -1,0 +1,16 @@
+{
+  "version": "1.0.0",
+  "policyKey": "institution_enrichment_exception_gate_v1",
+  "decisionWindowDays": 30,
+  "entryCriteria": {
+    "normalizedFeedExceptionRateThreshold": 0.03,
+    "minAffectedAccounts": 25,
+    "minRepeatedCycles": 2
+  },
+  "requiredEvidence": [
+    "exception_trend_snapshot",
+    "operational_impact_estimate",
+    "proposed_institution_specific_mapping"
+  ],
+  "decisionOwner": "reconciliation_controls_committee"
+}

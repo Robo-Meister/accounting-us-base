@@ -1,0 +1,14 @@
+{
+  "version": "1.0.0",
+  "extensionKey": "us_shared_payroll_extensions_v1",
+  "supportedCapabilities": [
+    "multi_state_payroll_tax_allocation",
+    "standardized_payroll_journal_mapping",
+    "payroll_provider_reconciliation_hooks"
+  ],
+  "integrationContracts": [
+    "payroll_tax_integration_boundaries",
+    "w2_1099_cross_check_controls"
+  ],
+  "ownerRole": "us_payroll_platform_lead"
+}

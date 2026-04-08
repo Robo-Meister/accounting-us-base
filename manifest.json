@@ -1,0 +1,35 @@
+{
+  "packageName": "accounting-us-base",
+  "displayName": "U.S. Accounting Base",
+  "version": "0.1.0",
+  "scope": "country",
+  "countryCode": "US",
+  "description": "Shared U.S. bookkeeping/accounting foundation used by federal and state add-ons.",
+  "dependsOn": [],
+  "maturity": "mvp",
+  "exports": {
+    "config": "config/base.config.json",
+    "todo": "TODO.md",
+    "bankReferenceProfiles": "config/reference-bank-profiles.json",
+    "sharedPayrollExtensions": "workflows/shared_payroll_extensions.json",
+    "institutionEnrichmentExceptionGate": "workflows/institution_enrichment_exception_gate.json"
+  },
+  "storeMetadata": {
+    "storeTitle": "U.S. Accounting Base",
+    "storeSummary": "Country-level bookkeeping core with ledger, close, and reconciliation foundations.",
+    "jurisdictionScope": "US/country",
+    "subscriptionRelation": "Included in accounting-us core subscription.",
+    "includedCapabilities": [
+      "general_ledger",
+      "journal_entries",
+      "period_close",
+      "reconciliation_exception_entrypoint",
+      "aggregator_first_bank_feed_entrypoint"
+    ],
+    "roadmapTodo": [
+      "federal-state dependency badges",
+      "advanced close control templates",
+      "institution-specific enrichment thresholds"
+    ]
+  }
+}
